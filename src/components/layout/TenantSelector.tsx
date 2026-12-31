@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown16Regular, Add16Regular } from '@fluentui/react-icons';
-import { useTenantStore, type Company } from '@/hooks/useTenantStore';
-import type { Rubro } from '@/config/itemCatalog';
+import { useTenantStore, type Company } from '../../hooks/useTenantStore';
+import type { Rubro } from '../../config/itemCatalog';
 
 const RUBROS: { id: Rubro; label: string }[] = [
   { id: 'CO', label: 'Comercial' },
@@ -99,16 +99,16 @@ export const TenantSelector = () => {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div>
-              <label style={{ fontSize: 10, color: '#7da3c4', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>RUC (11 dígitos)</label>
-              <input value={ruc} onChange={e => setRuc(e.target.value)} placeholder="20XXXXXXXXX" maxLength={11} style={inp} />
+              <label htmlFor="tenant-ruc" style={{ fontSize: 10, color: '#7da3c4', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>RUC (11 dígitos)</label>
+              <input id="tenant-ruc" name="ruc" inputMode="numeric" value={ruc} onChange={e => setRuc(e.target.value)} placeholder="20XXXXXXXXX" maxLength={11} style={inp} />
             </div>
             <div>
-              <label style={{ fontSize: 10, color: '#7da3c4', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Razón social</label>
-              <input value={nombre} onChange={e => setNombre(e.target.value)} placeholder="EMPRESA SAC" style={inp} />
+              <label htmlFor="tenant-business-name" style={{ fontSize: 10, color: '#7da3c4', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Razón social</label>
+              <input id="tenant-business-name" name="businessName" autoComplete="organization" value={nombre} onChange={e => setNombre(e.target.value)} placeholder="EMPRESA SAC" style={inp} />
             </div>
             <div>
-              <label style={{ fontSize: 10, color: '#7da3c4', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Rubro</label>
-              <select value={rubro} onChange={e => setRubro(e.target.value as Rubro)} style={inp}>
+              <label htmlFor="tenant-industry" style={{ fontSize: 10, color: '#7da3c4', display: 'block', marginBottom: 3, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Rubro</label>
+              <select id="tenant-industry" name="rubro" value={rubro} onChange={e => setRubro(e.target.value as Rubro)} style={inp}>
                 {RUBROS.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
               </select>
             </div>

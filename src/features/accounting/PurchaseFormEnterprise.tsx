@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Button, Field, Input, MessageBar, MessageBarBody, Text } from '@fluentui/react-components';
+import { Button, Field, Input, MessageBar, MessageBarBody, Select, Text } from '@fluentui/react-components';
 import { Search24Regular } from '@fluentui/react-icons';
 
 export type PurchaseFormData = {
@@ -982,25 +982,25 @@ export const PurchaseFormEnterprise = ({ form, onFormChange, tenantId, onClose, 
       </div>
 
       <div className="pro-form-grid three">
-        <Field label="Serie"><Input value={form.serie} onChange={(_, d) => updateField('serie', d.value)} /></Field>
-        <Field label="Número"><Input value={form.number} onChange={(_, d) => updateField('number', d.value)} /></Field>
-        <Field label="Fecha"><Input type="date" value={issueDate} onChange={(_, d) => setIssueDate(d.value)} /></Field>
+        <Field label="Serie"><Input name="serie" value={form.serie} onChange={(_, d) => updateField('serie', d.value)} /></Field>
+        <Field label="Número"><Input name="number" value={form.number} onChange={(_, d) => updateField('number', d.value)} /></Field>
+        <Field label="Fecha"><Input name="issueDate" type="date" value={issueDate} onChange={(_, d) => setIssueDate(d.value)} /></Field>
       </div>
 
       <div className="pro-form-grid two" style={{ marginTop: 8 }}>
         <Field label="Tipo de pago">
-          <select
+          <Select
+            name="paymentType"
             value={form.paymentType ?? 'CONTADO'}
             onChange={(e) => updateField('paymentType', e.target.value as 'CONTADO' | 'CREDITO')}
-            style={{ padding: '6px 10px', borderRadius: 6, border: '1px solid #d1d5db', fontSize: 13, background: '#fff', cursor: 'pointer', width: '100%' }}
           >
             <option value="CONTADO">Al Contado (efectivo/transferencia/banco)</option>
             <option value="CREDITO">Al Crédito (cuenta por pagar 4212)</option>
-          </select>
+          </Select>
         </Field>
         {(form.paymentType ?? 'CONTADO') === 'CREDITO' && (
           <Field label="Vencimiento">
-            <Input type="date" value={(form as any).dueDate ?? ''} onChange={(_, d) => updateField('dueDate' as any, d.value)} />
+            <Input name="dueDate" type="date" value={(form as any).dueDate ?? ''} onChange={(_, d) => updateField('dueDate' as any, d.value)} />
           </Field>
         )}
       </div>
@@ -1029,8 +1029,8 @@ export const PurchaseFormEnterprise = ({ form, onFormChange, tenantId, onClose, 
       </div>
 
       <div className="pro-form-grid customer">
-        <Field label="RUC proveedor"><Input value={form.supplierRuc} onChange={(_, d) => updateField('supplierRuc', d.value)} contentAfter={<Search24Regular />} /></Field>
-        <Field label="Razón social proveedor"><Input value={supplierName} onChange={(_, d) => setSupplierName(d.value)} /></Field>
+        <Field label="RUC proveedor"><Input name="supplierRuc" inputMode="numeric" value={form.supplierRuc} onChange={(_, d) => updateField('supplierRuc', d.value)} contentAfter={<Search24Regular />} /></Field>
+        <Field label="Razón social proveedor"><Input name="supplierName" autoComplete="organization" value={supplierName} onChange={(_, d) => setSupplierName(d.value)} /></Field>
       </div>
 
       <div className="pro-validation-row">
